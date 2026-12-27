@@ -4,13 +4,12 @@ package Game;
 import javax.swing.*;
 import java.awt.*;
 
-public class MiniBoard {
+public class MiniBoard extends Board {
 
-    private final JPanel boardPanel = new JPanel(new GridLayout(3, 3, 5, 5));
     private final JButton[][] buttons = new JButton[3][3];
     private final Font buttonFont = new Font("Arial", Font.BOLD, 48);
 
-    private int[] position = new int[2];
+    private final int[] position = new int[2];
 
     public MiniBoard() {
         for (int row = 0; row < 3; row++) {
@@ -19,6 +18,7 @@ public class MiniBoard {
                 btn.setFont(buttonFont);
                 btn.setFocusPainted(false);
                 btn.setBackground(new Color(200, 200, 200));
+                drawBoarder(btn, row, col);
 
                 final int r = row;
                 final int c = col;
@@ -30,15 +30,12 @@ public class MiniBoard {
                 boardPanel.add(btn);
             }
         }
+        boardPanel.setBorder(BorderFactory.createMatteBorder(getBorderThickness(), getBorderThickness(), getBorderThickness(), getBorderThickness(), new Color(255, 0, 255)));
     }
 
     @Override
     public String toString() {
         return super.toString();
-    }
-
-    public JPanel getBoardPanel() {
-        return boardPanel;
     }
 
     public JButton[][] getButtons() {

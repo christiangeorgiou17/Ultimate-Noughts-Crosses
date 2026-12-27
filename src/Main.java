@@ -14,7 +14,7 @@ public class Main {
             MacroBoard mainBoard = new MacroBoard();
             frame.add(mainBoard.getBoardPanel());
 
-            frame.setSize(400, 300);
+            frame.setSize(750, 750);
             frame.setLocationRelativeTo(null);
 
             frame.setVisible(true);

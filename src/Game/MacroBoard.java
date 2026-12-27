@@ -3,9 +3,8 @@ package Game;
 import javax.swing.*;
 import java.awt.*;
 
-public class MacroBoard {
+public class MacroBoard extends Board {
 
-    private final JPanel boardPanel = new JPanel(new GridLayout(3, 3, 5, 5));
     private final MiniBoard[][] boards = new MiniBoard[3][3];
 
     public MacroBoard() {
@@ -23,10 +22,6 @@ public class MacroBoard {
     @Override
     public String toString() {
         return super.toString();
-    }
-
-    public JPanel getBoardPanel() {
-        return boardPanel;
     }
 
     public MiniBoard[][] getBoards() {
