@@ -19,6 +19,15 @@ public class Cell {
         this.button.setBackground(getButtonColour());
     }
 
+    public void buttonPressedAction() {
+        if (isSelected()) {
+            return;
+        }
+        setSelected(true);
+        setContent(Player.getCurrentPlayer());
+        Player.nextPlayer();
+    }
+
     public JButton getButton() {
         return button;
     }

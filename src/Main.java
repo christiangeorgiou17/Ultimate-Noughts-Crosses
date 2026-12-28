@@ -1,10 +1,14 @@
 
 import Game.MacroBoard;
+import Game.Player;
 
 import javax.swing.*;
 
 public class Main {
     public static void main() {
+
+        Player.setStartingPlayer('X');
+
         SwingUtilities.invokeLater(() -> {
 
             JFrame frame = new JFrame("Ultimate Noughts & Crosses");

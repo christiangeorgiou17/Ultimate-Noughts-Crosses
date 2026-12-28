@@ -24,7 +24,8 @@ public class MiniBoard extends Board {
                 final int r = row;
                 final int c = col;
                 cell.getButton().addActionListener(e -> {
-                    System.out.println("Board " + getPosition()[0] + ":" + getPosition()[1] + " Clicked square at row " + r + ", col " + c);
+                    cell.buttonPressedAction();
+//                    System.out.println("Board " + getPosition()[0] + ":" + getPosition()[1] + " Clicked square at row " + r + ", col " + c);
                 });
 
                 cells[row][col] = cell;
