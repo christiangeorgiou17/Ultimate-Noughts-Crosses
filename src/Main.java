@@ -1,13 +1,22 @@
 
 import Game.MacroBoard;
 import Game.Player;
+import Game.Utils.Position;
 
 import javax.swing.*;
+import java.awt.*;
 
 public class Main {
+
+    private final static Dimension windowSize = new Dimension(750, 750);
+
+    private static final char startingPlayer = 'X';
+    private static final Position startingPosition = new Position(1, 1);
+
     public static void main() {
 
-        Player.setStartingPlayer('X');
+        Player.setStartingPlayer(startingPlayer);
+        Player.setCurrentBoard(startingPosition);
 
         SwingUtilities.invokeLater(() -> {
 
@@ -15,11 +24,11 @@ public class Main {
 
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-            MacroBoard mainBoard = new MacroBoard();
+            MacroBoard mainBoard = Player.getGameBoard();
             mainBoard.getWrapperPanel().add(mainBoard.getBoardPanel());
             frame.add(mainBoard.getWrapperPanel());
 
-            frame.setSize(750, 750);
+            frame.setSize(windowSize);
             frame.setLocationRelativeTo(null);
 
             frame.setVisible(true);

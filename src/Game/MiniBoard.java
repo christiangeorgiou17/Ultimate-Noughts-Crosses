@@ -1,6 +1,8 @@
 
 package Game;
 
+import Game.Utils.Position;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -9,30 +11,38 @@ public class MiniBoard extends Board {
     private final Cell[][] cells = new Cell[3][3];
     private final Color boardGapColour = new Color(200, 0, 200);
 
-    private final int[] position = new int[2];
+    private Position position;
 
-    private boolean active;
+    private boolean active = false;
     private boolean complete = false;
     private char winner;
 
     public MiniBoard() {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
-                Cell cell = new Cell();
+                Cell cell = new Cell(new Position(row, col), this);
                 drawBoarder(cell.getButton(), row, col);
-
-                final int r = row;
-                final int c = col;
-                cell.getButton().addActionListener(e -> {
-                    cell.buttonPressedAction();
-//                    System.out.println("Board " + getPosition()[0] + ":" + getPosition()[1] + " Clicked square at row " + r + ", col " + c);
-                });
 
                 cells[row][col] = cell;
                 boardPanel.add(cell.getButton());
             }
         }
         boardPanel.setBorder(BorderFactory.createLineBorder(getBoardGapColour(), getBorderThickness()));
+    }
+
+    public void selectBoard() {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                getCells()[row][col].inSelectedBoard();
+            }
+        }
+    }
+    public void unselectBoard() {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                getCells()[row][col].inUnselectedBoard();
+            }
+        }
     }
 
     @Override
@@ -46,12 +56,11 @@ public class MiniBoard extends Board {
     public Color getBoardGapColour() {
         return boardGapColour;
     }
-    public int[] getPosition() {
+    public Position getPosition() {
         return position;
     }
     public void setPosition(int row, int column) {
-        this.position[0] = row;
-        this.position[1] = column;
+        this.position = new Position(row, column);
     }
     public boolean isActive() {
         return active;

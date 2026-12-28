@@ -1,5 +1,7 @@
 package Game;
 
+import Game.Utils.Position;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -17,6 +19,17 @@ public class MacroBoard extends Board {
                 boardPanel.add(miniBoard.getBoardPanel());
             }
         }
+    }
+
+    public MiniBoard findMiniBoard(Position position) {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                if (getBoards()[row][col].getPosition().equals(position)) {
+                    return getBoards()[row][col];
+                }
+            }
+        }
+        return new MiniBoard();
     }
 
     @Override

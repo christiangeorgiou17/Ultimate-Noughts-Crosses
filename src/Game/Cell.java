@@ -1,32 +1,59 @@
 package Game;
 
+import Game.Utils.Position;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class Cell {
+
     private JButton button;
     private final Font buttonFont = new Font("Arial", Font.BOLD, 48);
     private final Color buttonColour = new Color(230, 230, 230);
-    private final int[] position = new int[2];
+    private final Color buttonSelectedColour = new Color(105, 200, 125);
+
+    private Position position;
+    private MiniBoard board;
 
     private boolean selected = false;
     private char content;
 
-    public Cell() {
+    public Cell(Position position, MiniBoard board) {
         this.button = new JButton("");
         this.button.setFont(getButtonFont());
         this.button.setFocusPainted(false);
         this.button.setBackground(getButtonColour());
+
+        this.getButton().addActionListener(e -> {
+            this.buttonPressedAction();
+        });
+
+        setPosition(position);
+        setBoard(board);
     }
 
     public void buttonPressedAction() {
-        if (isSelected()) {
+        if ((! getBoard().isActive()) || isSelected() || (getBoard().isComplete())) {
             return;
         }
+        getBoard().setActive(false);
+        getBoard().unselectBoard();
+
         setSelected(true);
         setContent(Player.getCurrentPlayer());
         Player.nextPlayer();
+        Player.setCurrentBoard(this.getPosition());
+        MiniBoard boardToActivate = Player.getGameBoard().findMiniBoard(this.getPosition());
+        boardToActivate.setActive(true);
     }
+
+    public void inSelectedBoard() {
+        getButton().setBackground(getButtonSelectedColour());
+    }
+    public void inUnselectedBoard() {
+        getButton().setBackground(getButtonColour());
+    }
+
 
     public JButton getButton() {
         return button;
@@ -34,14 +61,29 @@ public class Cell {
     public void setButton(JButton button) {
         this.button = button;
     }
-    public int[] getPosition() {
+    public Position getPosition() {
         return position;
+    }
+    public void setPosition(Position pos) {
+        this.position = pos;
+    }
+    public void setPosition(int x, int y) {
+        this.position = new Position(x, y);
+    }
+    public MiniBoard getBoard() {
+        return board;
+    }
+    public void setBoard(MiniBoard board) {
+        this.board = board;
     }
     public Font getButtonFont() {
         return buttonFont;
     }
     public Color getButtonColour() {
         return buttonColour;
+    }
+    public Color getButtonSelectedColour() {
+        return buttonSelectedColour;
     }
     public boolean isSelected() {
         return selected;
