@@ -6,31 +6,32 @@ import java.awt.*;
 
 public class MiniBoard extends Board {
 
-    private final JButton[][] buttons = new JButton[3][3];
-    private final Font buttonFont = new Font("Arial", Font.BOLD, 48);
+    private final Cell[][] cells = new Cell[3][3];
+    private final Color boardGapColour = new Color(200, 0, 200);
 
     private final int[] position = new int[2];
+
+    private boolean active;
+    private boolean complete = false;
+    private char winner;
 
     public MiniBoard() {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 3; col++) {
-                JButton btn = new JButton("");
-                btn.setFont(buttonFont);
-                btn.setFocusPainted(false);
-                btn.setBackground(new Color(200, 200, 200));
-                drawBoarder(btn, row, col);
+                Cell cell = new Cell();
+                drawBoarder(cell.getButton(), row, col);
 
                 final int r = row;
                 final int c = col;
-                btn.addActionListener(e -> {
+                cell.getButton().addActionListener(e -> {
                     System.out.println("Board " + getPosition()[0] + ":" + getPosition()[1] + " Clicked square at row " + r + ", col " + c);
                 });
 
-                buttons[row][col] = btn;
-                boardPanel.add(btn);
+                cells[row][col] = cell;
+                boardPanel.add(cell.getButton());
             }
         }
-        boardPanel.setBorder(BorderFactory.createMatteBorder(getBorderThickness(), getBorderThickness(), getBorderThickness(), getBorderThickness(), new Color(255, 0, 255)));
+        boardPanel.setBorder(BorderFactory.createLineBorder(getBoardGapColour(), getBorderThickness()));
     }
 
     @Override
@@ -38,19 +39,35 @@ public class MiniBoard extends Board {
         return super.toString();
     }
 
-    public JButton[][] getButtons() {
-        return buttons;
+    public Cell[][] getCells() {
+        return cells;
     }
-
-    public Font getButtonFont() {
-        return buttonFont;
+    public Color getBoardGapColour() {
+        return boardGapColour;
     }
-
     public int[] getPosition() {
         return position;
     }
     public void setPosition(int row, int column) {
         this.position[0] = row;
         this.position[1] = column;
+    }
+    public boolean isActive() {
+        return active;
+    }
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+    public boolean isComplete() {
+        return complete;
+    }
+    public void setComplete(boolean complete) {
+        this.complete = complete;
+    }
+    public char getWinner() {
+        return winner;
+    }
+    public void setWinner(char winner) {
+        this.winner = winner;
     }
 }

@@ -12,7 +12,8 @@ public class Main {
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
             MacroBoard mainBoard = new MacroBoard();
-            frame.add(mainBoard.getBoardPanel());
+            mainBoard.getWrapperPanel().add(mainBoard.getBoardPanel());
+            frame.add(mainBoard.getWrapperPanel());
 
             frame.setSize(750, 750);
             frame.setLocationRelativeTo(null);
