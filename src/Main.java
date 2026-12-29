@@ -16,7 +16,7 @@ public class Main {
     public static void main() {
 
         Player.setStartingPlayer(startingPlayer);
-        Player.setCurrentBoard(startingPosition);
+        Player.setCurrentBoardPosition(startingPosition);
 
         SwingUtilities.invokeLater(() -> {
 

@@ -36,15 +36,20 @@ public class Cell {
         if ((! getBoard().isActive()) || isSelected() || (getBoard().isComplete())) {
             return;
         }
-        getBoard().setActive(false);
-        getBoard().unselectBoard();
+        Player.getGameBoard().deactivateAllMiniBoards();
 
         setSelected(true);
         setContent(Player.getCurrentPlayer());
         Player.nextPlayer();
-        Player.setCurrentBoard(this.getPosition());
+        Player.setCurrentBoardPosition(this.getPosition());
         MiniBoard boardToActivate = Player.getGameBoard().findMiniBoard(this.getPosition());
         boardToActivate.setActive(true);
+        if (boardToActivate.checkWin() || boardToActivate.isComplete()) {
+            Player.getGameBoard().activateAllMiniBoards();
+        }
+        if (Player.getGameBoard().checkWin()) {
+            System.out.println("Game Won");
+        }
     }
 
     public void inSelectedBoard() {

@@ -45,6 +45,39 @@ public class MiniBoard extends Board {
         }
     }
 
+    public boolean checkWin() {
+        for (int index = 0; index < 3; index ++) {
+            char col0 = getCells()[index][0].getContent();
+            char col1 = getCells()[index][1].getContent();
+            char col2 = getCells()[index][2].getContent();
+            if ((col0 == col1 && col0 == col2) && (col0 != '\u0000' && col1 != '\u0000' && col2 != '\u0000')) {
+                setWinner(col0);
+                return true;
+            }
+            char row0 = getCells()[0][index].getContent();
+            char row1 = getCells()[1][index].getContent();
+            char row2 = getCells()[2][index].getContent();
+            if ((row0 == row1 && row0 == row2) && (row0 != '\u0000' && row1 != '\u0000' && row2 != '\u0000')) {
+                setWinner(row0);
+                return true;
+            }
+        }
+        char corner0 = getCells()[0][0].getContent();
+        char corner1 = getCells()[1][1].getContent();
+        char corner2 = getCells()[2][2].getContent();
+        if ((corner0 == corner1 && corner0 == corner2) && (corner0 != '\u0000' && corner1 != '\u0000' && corner2 != '\u0000')) {
+            setWinner(corner0);
+            return true;
+        }
+        char corner3 = getCells()[2][0].getContent();
+        char corner4 = getCells()[0][2].getContent();
+        if ((corner3 == corner1 && corner3 == corner4) && (corner1 != '\u0000' && corner3 != '\u0000' && corner4 != '\u0000')) {
+            setWinner(corner3);
+            return true;
+        }
+        return false;
+    }
+
     @Override
     public String toString() {
         return super.toString();
@@ -78,6 +111,8 @@ public class MiniBoard extends Board {
         return winner;
     }
     public void setWinner(char winner) {
+        setActive(false);
+        setComplete(true);
         this.winner = winner;
     }
 }
