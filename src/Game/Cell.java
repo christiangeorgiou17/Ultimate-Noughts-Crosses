@@ -9,8 +9,13 @@ public class Cell {
 
     private JButton button;
     private final Font buttonFont = new Font("Arial", Font.BOLD, 48);
-    private final Color buttonColour = new Color(230, 230, 230);
+    private Color buttonColour = new Color(230, 230, 230);
     private final Color buttonSelectedColour = new Color(105, 200, 125);
+
+    private final Color xFontColour = new Color(80, 0, 0);
+    private final Color xBackgroundColour = new Color(160, 0, 0);
+    private final Color oFontColour = new Color(0, 0, 190);
+    private final Color oBackgroundColour = new Color(90, 90, 190);
 
     private Position position;
     private MiniBoard board;
@@ -40,13 +45,25 @@ public class Cell {
 
         setSelected(true);
         setContent(Player.getCurrentPlayer());
+        switch (Player.getCurrentPlayer()) {
+            case 'X':
+                getButton().setForeground(getxFontColour());
+                break;
+            case 'O':
+                getButton().setForeground(getoFontColour());
+                break;
+        }
+        if (getBoard().checkWin()) {
+            getBoard().colourWonBoard(Player.getCurrentPlayer());
+        }
         Player.nextPlayer();
-        Player.setCurrentBoardPosition(this.getPosition());
-        MiniBoard boardToActivate = Player.getGameBoard().findMiniBoard(this.getPosition());
+        Player.setCurrentBoardPosition(getPosition());
+        MiniBoard boardToActivate = Player.getGameBoard().findMiniBoard(getPosition());
         boardToActivate.setActive(true);
         if (boardToActivate.checkWin() || boardToActivate.isComplete()) {
             Player.getGameBoard().activateAllMiniBoards();
         }
+
         if (Player.getGameBoard().checkWin()) {
             System.out.println("Game Won");
         }
@@ -57,6 +74,12 @@ public class Cell {
     }
     public void inUnselectedBoard() {
         getButton().setBackground(getButtonColour());
+    }
+    public void inXBoard() {
+        setButtonColour(getxBackgroundColour());
+    }
+    public void inOBoard() {
+        setButtonColour(getoBackgroundColour());
     }
 
 
@@ -87,6 +110,10 @@ public class Cell {
     public Color getButtonColour() {
         return buttonColour;
     }
+    public void setButtonColour(Color buttonColour) {
+        getButton().setBackground(buttonColour);
+        this.buttonColour = buttonColour;
+    }
     public Color getButtonSelectedColour() {
         return buttonSelectedColour;
     }
@@ -102,5 +129,17 @@ public class Cell {
     public void setContent(char content) {
         this.content = content;
         this.button.setText(Character.toString(getContent()));
+    }
+    public Color getxFontColour() {
+        return xFontColour;
+    }
+    public Color getxBackgroundColour() {
+        return xBackgroundColour;
+    }
+    public Color getoFontColour() {
+        return oFontColour;
+    }
+    public Color getoBackgroundColour() {
+        return oBackgroundColour;
     }
 }

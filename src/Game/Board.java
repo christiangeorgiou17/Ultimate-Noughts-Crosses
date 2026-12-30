@@ -22,7 +22,7 @@ public class Board {
     public final JPanel boardPanel = new JPanel(new GridLayout(3, 3, 0, 0));
 
     private final int borderThickness = 10;
-    private final Color borderColour = new Color(200, 0, 0);
+    private final Color borderColour = new Color(200, 0, 200);
 
 
     public void drawBoarder(JButton element, int row, int column) {

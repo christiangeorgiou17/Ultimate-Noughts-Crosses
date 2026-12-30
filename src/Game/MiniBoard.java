@@ -9,7 +9,7 @@ import java.awt.*;
 public class MiniBoard extends Board {
 
     private final Cell[][] cells = new Cell[3][3];
-    private final Color boardGapColour = new Color(200, 0, 200);
+    private final Color boardGapColour = new Color(35, 35, 35);
 
     private Position position;
 
@@ -42,6 +42,31 @@ public class MiniBoard extends Board {
             for (int col = 0; col < 3; col++) {
                 getCells()[row][col].inUnselectedBoard();
             }
+        }
+    }
+    public void xWonBoard() {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                getCells()[row][col].inXBoard();
+            }
+        }
+    }
+    public void oWonBoard() {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                getCells()[row][col].inOBoard();
+            }
+        }
+    }
+
+    public void colourWonBoard(char winner) {
+        switch(winner) {
+            case 'X':
+                xWonBoard();
+                break;
+            case 'O':
+                oWonBoard();
+                break;
         }
     }
 

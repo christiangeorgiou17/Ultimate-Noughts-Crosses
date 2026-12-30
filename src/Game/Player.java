@@ -26,7 +26,6 @@ public class Player {
     }
 
     public static void endGame(char winner) {
-        System.out.println("Game Won");
         setWinner(winner);
         getGameBoard().deactivateAllMiniBoards();
     }
