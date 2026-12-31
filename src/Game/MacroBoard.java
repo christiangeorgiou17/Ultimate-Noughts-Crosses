@@ -88,6 +88,16 @@ public class MacroBoard extends Board {
         return false;
     }
 
+    public void resetAll() {
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                getBoards()[row][col].resetBoard();
+            }
+        }
+        MiniBoard startingBoard = findMiniBoard(new Position(1, 1));
+        startingBoard.setActive(true);
+        startingBoard.selectBoard();
+    }
 
     @Override
     public String toString() {

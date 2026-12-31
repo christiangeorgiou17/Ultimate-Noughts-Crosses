@@ -103,6 +103,21 @@ public class MiniBoard extends Board {
         return false;
     }
 
+    public void resetBoard() {
+        setActive(false);
+        setComplete(false);
+        resetWinner();
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 3; col++) {
+                Cell cell = getCells()[row][col];
+                cell.resetContent();
+                cell.setButtonColour(Cell.getOriginalButtonColour());
+                cell.setSelected(false);
+            }
+        }
+    }
+
+
     @Override
     public String toString() {
         return super.toString();
@@ -139,5 +154,8 @@ public class MiniBoard extends Board {
         setActive(false);
         setComplete(true);
         this.winner = winner;
+    }
+    public void resetWinner() {
+        this.winner = '\u0000';
     }
 }

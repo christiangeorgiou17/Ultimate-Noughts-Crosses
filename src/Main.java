@@ -5,6 +5,7 @@ import Game.Utils.Position;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.*;
 
 public class Main {
 
@@ -27,6 +28,17 @@ public class Main {
             MacroBoard mainBoard = Player.getGameBoard();
             mainBoard.getWrapperPanel().add(mainBoard.getBoardPanel());
             frame.add(mainBoard.getWrapperPanel());
+
+
+            JRootPane root = frame.getRootPane();
+            root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(KeyStroke.getKeyStroke("released R"), "resetOnce");
+            root.getActionMap().put("resetOnce", new AbstractAction() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                   mainBoard.resetAll();
+                }
+            });
+
 
             frame.setSize(windowSize);
             frame.setLocationRelativeTo(null);

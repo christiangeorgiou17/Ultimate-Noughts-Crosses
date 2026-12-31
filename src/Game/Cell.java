@@ -9,6 +9,7 @@ public class Cell {
 
     private JButton button;
     private final Font buttonFont = new Font("Arial", Font.BOLD, 48);
+    private final static Color originalButtonColour = new Color(230, 230, 230);
     private Color buttonColour = new Color(230, 230, 230);
     private final Color buttonSelectedColour = new Color(105, 200, 125);
 
@@ -107,6 +108,9 @@ public class Cell {
     public Font getButtonFont() {
         return buttonFont;
     }
+    public static Color getOriginalButtonColour() {
+        return originalButtonColour;
+    }
     public Color getButtonColour() {
         return buttonColour;
     }
@@ -128,7 +132,11 @@ public class Cell {
     }
     public void setContent(char content) {
         this.content = content;
-        this.button.setText(Character.toString(getContent()));
+        getButton().setText(Character.toString(getContent()));
+    }
+    public void resetContent() {
+        setContent('\u0000');
+        getButton().setText("");
     }
     public Color getxFontColour() {
         return xFontColour;
